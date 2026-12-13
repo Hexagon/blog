@@ -514,3 +514,12 @@ footer .eof a:hover { color: var(--accent); }
   background: transparent;
 }
 .share .share-native { color: var(--h1-color); }
+
+/* Read next, after the post */
+.related { margin: 2.5rem 0 1rem; }
+.related ul { list-style: none; padding: 0; margin: 0; }
+.related li { list-style: none; padding: 0.75rem 0; border-top: 1px dashed var(--muted-border-color); }
+.related li:last-child { border-bottom: 1px dashed var(--muted-border-color); }
+.related a { font-weight: 600; text-decoration: none; }
+.related a:hover { color: var(--accent); }
+.related p { margin: 0.25rem 0 0; color: var(--muted-color); font-size: 0.9em; }

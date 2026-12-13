@@ -1,0 +1,26 @@
+{# Read next: up to three posts that share the most tags with this one, newest first on ties. #}
+{% set ignore = ["post", "standalone", "index"] %}
+{% set mine = (page.tags or []) | reject("in", ignore) | list %}
+{% set ns = namespace(found=[]) %}
+{% for score in [5, 4, 3, 2, 1] %}
+  {% for p in search.pages("post", "date=desc") %}
+    {% if p.url != url and ns.found | length < 3 %}
+      {% set n = namespace(c=0) %}
+      {% for t in (p.tags or []) %}{% if t in mine %}{% set n.c = n.c + 1 %}{% endif %}{% endfor %}
+      {% if (n.c >= score and score == 5) or n.c == score %}{% set ns.found = ns.found + [p] %}{% endif %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+{% if ns.found %}
+<nav class="related" aria-label="Read next">
+  <h4 class="section-title">Read next</h4>
+  <ul>
+  {% for p in ns.found %}
+    <li>
+      <a href="{{ p.url }}">{{ p.title_short or p.title }}</a>
+      {% if p.description %}<p>{{ p.description[:150] }}{% if p.description | length > 150 %}…{% endif %}</p>{% endif %}
+    </li>
+  {% endfor %}
+  </ul>
+</nav>
+{% endif %}
