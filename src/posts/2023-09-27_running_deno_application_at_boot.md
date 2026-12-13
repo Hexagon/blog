@@ -15,7 +15,14 @@ tags:
 priority: 1.0
 intro: Planning to host your Deno service or server on your own but unsure about how to launch it at system boot and ensure its uptime? This guide is here to help. Dive into Docker and Pup as robust options for managing Deno apps at system boot, guaranteeing their continuous operation, resilience, and monitoring.
 enable_toc: true
+updated: "2026-12-13T23:00:00Z"
 ---
+
+> [!NOTE]
+> **Updated 2026-12-13** for Deno 2 and Pup 1: Docker images and install
+> commands use Deno 2 and JSR, the removed `--unstable` flag is gone, Pup
+> services are set up with `pup enable-service`, and broken links are fixed. The
+> Deno Deploy section is outdated, see the note there.
 
 ## TLDR
 
@@ -119,7 +126,7 @@ Deno application should run, here exposing port 1993 as an example:
 
 ```bash
 # Use a specific Deno version from Docker Hub
-FROM denoland/deno:1.37.0
+FROM denoland/deno:2
 
 # Expose port 1993 for external access
 EXPOSE 1993
@@ -221,11 +228,11 @@ $ docker logs -f my-app-instance
 
 ### Installation
 
-- Ensure Deno version `1.30` or higher is installed.
+- Ensure a recent version of Deno 2 is installed.
 - Use the following command to install Pup:
 
 ```bash
-deno run -Ar https://deno.land/x/pup/pup.ts setup --channel prerelease
+deno run -Ar jsr:@pup/pup setup
 ```
 
 ### Configuration
@@ -240,13 +247,13 @@ restarted daily at `00:50:00`, and an accompanying daily data update task
   "processes": [
     {
       "id": "server",
-      "cmd": "deno run -A --unstable main.ts",
+      "cmd": "deno run -A main.ts",
       "terminate": "0 50 0 * * *",
       "autostart": true
     },
     {
       "id": "daily-data-update",
-      "cmd": "deno run -A --unstable daily-data.ts",
+      "cmd": "deno run -A daily-data.ts",
       "cron": "0 5 9 * * *",
       "restart": "error",
       "restartLimit": 2
@@ -293,7 +300,7 @@ Let's delve into these options:
      ```
    - Install Pup as a user mode service:
      ```bash
-     pup install --name my-service
+     pup enable-service --name my-service
      ```
 
 3. **System Mode Installation**:
@@ -302,16 +309,16 @@ Let's delve into these options:
      certain manual steps.
    - Install Pup as a system service:
      ```bash
-     pup install --system --name my-service
+     pup enable-service --system --name my-service
      ```
 
 4. **Service Argument Reference**:
 
    **Methods**:
 
-   - `install`: Enables, starts, and verifies the Pup instance as a system
-     service.
-   - `uninstall`: Removes the service.
+   - `enable-service`: Enables, starts, and verifies the Pup instance as a
+     system service.
+   - `disable-service`: Removes the service.
 
    **Flags**:
 
@@ -326,12 +333,12 @@ Let's delve into these options:
 2. Create a `Dockerfile`:
 
 ```Dockerfile
-FROM denoland/deno:debian-1.34.1
+FROM denoland/deno:debian
 
 RUN mkdir /app
 COPY . /app/
 
-RUN ["deno","install","-Afrn","pup", "https://deno.land/x/pup/pup.ts"]
+RUN ["deno","install","-g","-A","-n","pup","jsr:@pup/pup"]
 
 ENTRYPOINT ["sh", "-c", "cd /app && pup run"]
 ```
@@ -348,10 +355,17 @@ always refer to the official [Pup documentation](https://pup.56k.guru).
 
 **More reference for Pup**:
 
-- [Docker setup with Pup](https://pup.56k.guru/examples/docker/README.html)
-- [Pup with systemd](https://pup.56k.guru/usage/service.html)
+- [Docker setup with Pup](https://pup.56k.guru/examples/docker/readme/)
+- [Pup with systemd](https://pup.56k.guru/usage/service/)
 
 ## Using Deno Deploy
+
+> [!WARNING]
+> This section describes Deno Deploy as it was in 2023. The platform and its
+> command line tools have changed since then, so the commands below will not
+> work as written. See the
+> [Deno Deploy documentation](https://docs.deno.com/deploy/) for how it works
+> today.
 
 Deno Deploy is Deno's native solution to effortlessly launch your applications
 across global data centers. This platform eliminates the need for managing
@@ -412,7 +426,7 @@ real-time logging:
 
 This guide is a general overview. For in-depth details or specific requirements,
 always refer to the official
-[Deno Deploy documentation](https://docs.deno.com/deploy/manual).
+[Deno Deploy documentation](https://docs.deno.com/deploy/).
 
 ### Conclusion
 

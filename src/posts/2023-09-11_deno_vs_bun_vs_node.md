@@ -8,7 +8,7 @@ tags:
   - bun
   - nodejs
 priority: 1.0
-updated: 2024-10-19T00:59:00.000+0100
+updated: "2026-12-13T23:00:00Z"
 intro: "Choosing a JavaScript runtime for your project? Then you've probably heard of Deno, Bun, and Node.js. They are all good, but each has its own set of features and trade-offs. This guide will break them down by features, ease of use, security, and other considerations."
 ---
 
@@ -57,8 +57,8 @@ Let's examine each runtime through this table:
 | TypeScript / TSX               |        <i class="fa-solid fa-square-check green"></i>        |       <i class="fa-solid fa-square-check green"></i>        |                            <i class="fa-solid fa-cube orange"></i>                            |
 | **Metadata**                   |                                                              |                                                             |                                                                                               |
 | Initial Release                |                             2018                             |                            2021                             |                                             2009                                              |
-| Current Version                |                            2.0.2                             |                           1.1.31                            |                                            23.0.0                                             |
-| LTS Version                    |                              -                               |                              -                              |                                            20.18.0                                            |
+| Current Version                |                            2.9.9                             |                           1.4.5                            |                                            26.15.0                                            |
+| LTS Version                    |                              -                               |                              -                              |                                            26.15.0                                           |
 | Original Author                |                          Ryan Dahl                           |                        Jarred Sumner                        |                                           Ryan Dahl                                           |
 | Ownership                      |                        Deno Land Inc.                        |                            Oven                             |                                       OpenJS Foundation                                       |
 | License                        |                         MIT License                          |                         MIT License                         |                                          MIT License                                          |
@@ -86,6 +86,10 @@ points:
 
 **Updates**
 
+- _2026-12-13: Version numbers updated (Deno 2.9.9, Bun 1.4.5, Node.js 26.15.0
+  LTS). The feature rows were last reviewed in October 2024, and all three
+  runtimes have added features since, so check the official documentation for
+  anything that matters to you._
 - _2024-10-17: Deno got a built in package manager through full npm support in
   2.x._
 - _2024-05-30: Node.js 22 made the WebSocket implementation stable._

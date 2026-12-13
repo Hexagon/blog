@@ -2,7 +2,14 @@
 title: "Introduction to Detris: Web-Based Tetris Using Deno"
 part: 1
 intro: "Welcome to the first part of our journey in building Detris, a web-based Tetris game using Deno. In this article, we'll introduce you to the classic game of Tetris and explain why I chose Deno as our runtime. We'll also give you a sneak peek into the special features of Detris, like single-player mode, multiplayer functionality, and even AI opponents. Get ready to dive deep into the world of Tetris, powered by modern web technologies!"
+updated: "2026-12-13T23:00:00Z"
 ---
+
+> [!NOTE]
+> **Updated 2026-12-13:** the live demo at tetris.56k.guru is no longer online.
+> The source code is still on [GitHub](https://github.com/Hexagon/detris). The
+> series and the code were written for Deno 1 and the Deno standard library of
+> 2023, and have not been tested on Deno 2.
 
 ## What's Special About Detris?
 
@@ -44,6 +51,6 @@ step-by-step. Here's the plan:
 6. **Running the game and Future Plans**: Summary and what you could do next.
 
 When you've walked through all parts, you'll hopefully have your own version of
-[tetris.56k.guru](https://tetris.56k.guru)
+[Detris](https://github.com/Hexagon/detris)
 
 So let's dive in and make an awesome Tetris game with Deno!

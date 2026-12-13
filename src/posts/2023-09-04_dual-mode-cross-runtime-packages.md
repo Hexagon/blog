@@ -13,7 +13,15 @@ tags:
 - npm
 priority: 1.0
 intro: "This article will guide you through publishing dual-mode, cross-runtime JavaScript packages. Learn to create libraries compatible with both ESM and CommonJS, as well as different runtimes like Node.js, Deno, and browsers."
+updated: "2026-12-13T23:00:00Z"
 ---
+
+> [!NOTE]
+> **Updated 2026-12-13:** for Deno, packages are now published to
+> [JSR](https://jsr.io) rather than deno.land/x. JSR can also serve the same
+> package to Node.js and Bun. See [Getting to know JSR](/posts/getting-to-know-jsr/)
+> and the [Cross-Runtime Development](/posts/cross-runtime-development/introduction/)
+> series for a newer take on this.
 
 As JavaScript development continues to evolve, there's a growing need for robust
 packages that function in multiple environments. In this article, we'll explore
@@ -304,8 +312,8 @@ Node.js. While Deno can use npm packages out of the box, to create a complete
 Cross-Runtime package, you should also adapt it to Deno.
 
 This includes reading up on how a
-[Deno library works](https://deno.land/manual@v1.36.4/introduction),
-[publishing the package to deno.land/x](https://deno.land/manual@v1.36.4/advanced/publishing).
+[Deno library works](https://docs.deno.com/runtime/), and
+[publishing the package to JSR](https://jsr.io/docs/publishing-packages).
 
 ### My Experience with Dual-Mode, Cross-Runtime Packages
 
@@ -338,6 +346,6 @@ hurdles and considerations, such as managing compatibility and working with
 different module systems and runtimes, the pros outweigh the cons.
 
 If you have insights, questions, or suggestions on this topic, please feel free
-to leave comments below.
+to open an issue in the [blog repository](https://github.com/hexagon/blog).
 
 Happy coding!

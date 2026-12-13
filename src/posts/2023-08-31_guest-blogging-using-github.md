@@ -16,7 +16,13 @@ intro: "If you're into tech, coding, or writing, you probably enjoy sharing your
 thoughts and ideas. Guest blogging is a fantastic way to reach a broader
 audience. In this post, I'll go through the benefits of guest blogging and why
 static site generators like [Lume](https://lume.land) can make your life easier."
+updated: "2026-12-13T23:00:00Z"
 ---
+
+> [!NOTE]
+> **Updated 2026-12-13:** this blog is now built with [ombryt](/posts/ombryt/)
+> instead of Lume. Guest posts work the same way: a markdown file in a pull
+> request to the [blog repository](https://github.com/hexagon/blog).
 
 ## Why Guest Blogging is Awesome
 
@@ -69,10 +75,10 @@ writing great content, and the generator takes care of the rest.
 
 **Setting up your own blog using Lume**
 
-If this sounds good to you, check out
-[this tutorial](https://hexagon.56k.guru/posts/building-a-blog-using-lume/) for
-setting up a blog using Lume. It'll walk you through the steps to get your blog
-up and running, making it easy to open up your platform to guest bloggers.
+If this sounds good to you, check out [ombryt](/posts/ombryt/), the static
+site generator this blog runs on. The older
+[Lume tutorial](https://hexagon.56k.guru/posts/building-a-blog-using-lume/)
+was written for Lume 1 and is outdated.
 
 ## Guest blogging at hexagon.56k.guru
 

@@ -2,6 +2,7 @@
 layout: post.njk
 title: "Getting Started with Bun: A Blazing Fast Runtime for JavaScript"
 description: "Discover the speedy Bun runtime for JavaScript. Dive into its installation, first app, and understand why performance is at its core."
+updated: "2026-12-13T23:00:00Z"
 tags:
   - standalone
   - bun
@@ -10,6 +11,11 @@ tags:
 priority: 1.0
 intro: "In the ever-evolving world of JavaScript runtimes, Bun is emerging as a promising star. It might not have the maturity of Deno or Node.js, but it compensates with promising great performance. Let's explore Bun in detail."
 ---
+
+> [!NOTE]
+> **Updated 2026-12-13:** the Croner example uses `new Cron(...)`, which is
+> required since Croner 9, and the TypeScript setup uses `@types/bun`, which
+> is what Bun recommends today. The rest was written for Bun 1.0 in 2023.
 
 ## Why Bun?
 
@@ -82,7 +88,7 @@ from npm on its own, and it's quicker than using the npm command:
 ```javascript
 import { Cron } from "croner";
 
-const job = Cron("*/5 * * * * *", () => {
+const job = new Cron("*/5 * * * * *", () => {
   console.log("This action will repeat every fifth second");
 });
 ```
@@ -138,18 +144,11 @@ get-go.
 Here's how to get TypeScript up and running in your Bun project:
 
 **1. Install TypeScript Definitions for Bun's APIs**: Simply run
-`bun add -d bun-types` to add it as a dev dependency.
+`bun add -d @types/bun` to add it as a dev dependency.
 
-**2. Update Your tsconfig.json**: Include `"bun-types"` in the
-`compilerOptions.types`:
-
-```json
-{
-  "compilerOptions": {
-    "types": ["bun-types"]
-  }
-}
-```
+**2. Check Your tsconfig.json**: With `@types/bun` installed, the `Bun` global
+is picked up automatically. If your `tsconfig.json` restricts
+`compilerOptions.types`, add `"bun"` to that list.
 
 **3. Use Bun Globals without Issues**: You can now reference Bun-specific
 globals like `console.log(Bun.version);` without any TypeScript errors.

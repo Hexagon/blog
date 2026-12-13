@@ -13,7 +13,15 @@ priority: 0.9
 intro: "If you're like me, you probably appreciate the simplicity of using a static site
 generator for your blog or website. Today, I want to share the beauty of Lume, a
 static site generator built for Deno."
+updated: "2026-12-13T23:00:00Z"
 ---
+
+> [!WARNING]
+> **Updated 2026-12-13:** this guide was written for Lume 1 and Deno 1, and the
+> commands and configuration below no longer match current Lume. See
+> [lume.land](https://lume.land) for up-to-date documentation. This blog is no
+> longer built with Lume either. Since November 2026 it runs on
+> [ombryt](/posts/ombryt/), a static site generator in a single binary.
 
 ## What is Lume?
 
@@ -267,7 +275,7 @@ Add this to `nav.yml`
 ## Final Configuration
 
 Finally, the `_config.ts` ties everything together. Here's an example of how
-I've set up this blog:
+I had set up this blog at the time:
 
 ```javascript
 import lume from "lume/mod.ts";

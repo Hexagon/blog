@@ -2,7 +2,7 @@
 layout: post.njk
 title: Scheduling Tasks in JavaScript or TypeScript with Croner
 description: A deep dive into the potential of Croner, the task scheduler for JavaScript and TypeScript.
-updated: "2023-10-09T00:17:00Z"
+updated: "2026-12-13T23:00:00Z"
 metas:
   image: "https://hexagon.56k.guru/img/scheduling_tasks_croner.webp"
 header: "/img/scheduling_tasks_croner.webp"
@@ -22,6 +22,12 @@ various platforms. Whether you're working in Node.js, Deno, Bun, or even
 directly within a browser, Croner has you covered. In this article, I'll give you
 a brief introduction on how to use Croner."
 ---
+
+> [!NOTE]
+> **Updated 2026-12-13** for Croner 11: jobs are created with `new Cron(...)`
+> (required since 9.x), Deno imports come from JSR, `legacyMode` is replaced
+> by `domAndDow`, and a few newer options are listed. Upgrading from an older
+> version? See the [migration guide](https://croner.56k.guru/migration/).
 
 ## Introduction to Croner
 
@@ -43,22 +49,22 @@ Here are some examples of what you can do with Croner:
 
 ```javascript
 // Basic scheduling: Run a function every fifth second
-const job = Cron("*/5 * * * * *", () => {
+const job = new Cron("*/5 * * * * *", () => {
   console.log("This will run every fifth second");
 });
 
 // Get dates for the next 100 Sundays
-const nextSundays = Cron("0 0 0 * * 7").nextRuns(100);
+const nextSundays = new Cron("0 0 0 * * 7").nextRuns(100);
 console.log(nextSundays);
 
 // Days left to the next Christmas Eve
-const msLeft = Cron("59 59 23 24 DEC *").nextRun() - new Date();
+const msLeft = new Cron("59 59 23 24 DEC *").nextRun() - new Date();
 console.log(
   Math.floor(msLeft / 1000 / 3600 / 24) + " days left to next christmas eve",
 );
 
 // Schedule a function at a specific date/time in a different timezone
-Cron("2024-01-23T00:00:00", { timezone: "Asia/Kolkata" }, () => {
+new Cron("2027-01-23T00:00:00", { timezone: "Asia/Kolkata" }, () => {
   console.log("Yay!");
 });
 ```
@@ -80,14 +86,14 @@ const { Cron } = require("croner");
 ### For Deno:
 
 ```javascript
-import { Cron } from "https://deno.land/x/croner@7.0.1/dist/croner.js";
+import { Cron } from "jsr:@hexagon/croner@11";
 ```
 
 ### For Webpages (UMD-module):
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/npm/croner@7/dist/croner.umd.min.js"
+  src="https://cdn.jsdelivr.net/npm/croner@11/dist/croner.umd.js"
 ></script>
 ```
 
@@ -103,7 +109,7 @@ A quick look at the pattern:
 ```
 * * * * * *
 | | | | | |
-| | | | | +--- Day of the Week (0 - 6, SUN-Mon)
+| | | | | +--- Day of the Week (0 - 7, SUN-SAT, 0 and 7 are Sunday)
 | | | | +----- Month (1 - 12, JAN-DEC)
 | | | +------- Day of the Month (1 - 31)
 | | +--------- Hour (0 - 23)
@@ -181,30 +187,36 @@ Croner allows extensive configurability, making it adaptable to diverse needs:
 - **interval:** Set a minimum number of seconds between triggers.
 - **paused:** Decide if the job should be paused from start.
 - **context:** This is passed as the second parameter to the triggered function.
-- **legacyMode:** Combine day-of-month and day-of-week using true = OR, false =
-  AND.
+- **domAndDow:** Combine day-of-month and day-of-week using AND instead of the
+  default OR. Replaces the deprecated `legacyMode` (which meant the opposite).
 - **unref:** Unref the internal timer, allowing the process to exit even if a
   cron job is running.
-- **utcOffset:** Schedule using a specific utc offset in minutes.
+- **utcOffset:** Schedule using a specific utc offset in minutes. This ignores
+  daylight saving time, so `timezone` is usually what you want. Use one or the
+  other, not both.
 - **protect:** Enable over-run protection, blocking new triggers as long as an
   old one is in progress.
+- **alternativeWeekdays:** Use Quartz-style weekday numbering (1 = Sunday).
+- **mode:** Control how many fields a pattern has: `"auto"` (default),
+  `"5-part"`, `"6-part"` (with seconds), `"7-part"` (seconds and year) and more.
+- **sloppyRanges:** Accept non-standard steps like `/10` or `5/5`, which are
+  rejected by default since Croner 9.
 
 Here’s an example of how to set the configurations:
 
 ```javascript
-const job = Cron("*/5 * * * * *", {
+const job = new Cron("*/5 * * * * *", {
   name: "MyJob",
   maxRuns: 10,
   catch: true,
   timezone: "Europe/Stockholm",
-  startAt: "2023-10-17T23:43:00",
-  stopAt: "2023-12-17T23:43:00",
+  startAt: "2027-01-01T00:00:00",
+  stopAt: "2027-12-31T23:59:59",
   interval: 60,
   paused: false,
   context: {},
-  legacyMode: true,
+  domAndDow: false,
   unref: false,
-  utcOffset: 120,
   protect: true,
 }, () => {
   console.log(

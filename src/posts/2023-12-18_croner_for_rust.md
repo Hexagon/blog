@@ -13,7 +13,14 @@ metas:
   image: "https://hexagon.56k.guru/img/croner_rust.webp"
 header: "/img/croner_rust.webp"
 intro: "So, there I was, diving into Deno's new feature, Deno.cron, when something caught my eye. It was missing a few things – support for time zones, second granularity, and some extended cron-syntax I like. It got me thinking: could I fill these gaps? Despite not having dabbled in Rust before, I had a fair bit of fun creating the [croner](https://github.com/hexagon/croner) library for JavaScript and TypeScript, so why not give it a shot in Rust?"
+updated: "2026-12-13T23:00:00Z"
 ---
+
+> [!NOTE]
+> **Updated 2026-12-13** for croner 5: patterns are parsed with
+> `Cron::from_str` or a `CronParser` builder instead of `Cron::new(...).parse()`,
+> the `with_*` options moved to the builder, and `iter_from` is now
+> `iter_after`. The examples below are updated and tested with croner 5.0.2.
 
 Rolling up my sleeves - entirely new to Rust, but curious, I wasn't just looking
 to patch up what I found lacking in Deno.cron; I wanted to build something that
@@ -36,17 +43,18 @@ for MON etc. This does not follow the POSIX-standard used by your regular
 adhere to standards, but introduces options that allow users to tailor how cron
 patterns patterns are interpreted:
 
-- `with_seconds_optional`: Brings an extra layer of precision to scheduling.
+- Optional seconds (`with_seconds_optional` at the time, now
+  `CronParser::builder().seconds(Seconds::Optional)`): Brings an extra layer of precision to scheduling.
   Users can include seconds in their cron patterns if they need to, but it's not
   a must.
-- `with_seconds_required`: Ensures that every cron pattern explicitly defines
+- Required seconds (`Seconds::Required`): Ensures that every cron pattern explicitly defines
   the seconds, making scheduling more usable for real time applications.
-- `with_alternative_weekdays`: While croner use POSIX-numbering
+- Alternative weekdays (`.alternative_weekdays(true)` on the builder): While croner use POSIX-numbering
   (0=SUN,1=MON,...) by default, this switches the weekday mode to Quartz-style
   (1=SUN,2=MON) etc., commonly used in Java-based scheduling systems. While I'm
   not fond of this, several Rust applications already seem to have adapted the
   Quartz-numbering.
-- `with_dom_and_dow`: Allows for using `AND` to combine Day of Month (DOM) and
+- DOM and DOW (`.dom_and_dow(true)` on the builder): Allows for using `AND` to combine Day of Month (DOM) and
   Day of Week (DOW) conditions in a cron expressions. The end-user should be
   able to use this when needed, to create pattern that matches both day of
   month, and day of week - like when new years is on a friday.
@@ -71,17 +79,18 @@ by both croner and the pre-existing alternatives;
 ### Getting Started with Croner
 
 Designed to be a (almost) drop-in-replacement for Saffron, Croner is simple to
-use out of the box. The only third party depenceny is chrono.
+use out of the box. The only required third party dependency is chrono (jiff is
+supported as an alternative today).
 
 To give croner a try. Just add it to your `Cargo.toml`, and try out one of the
 examples below:
 
 ```rust
 [dependencies]
-croner = "2.0.1" # Adjust the version as necessary
-chrono = "0.4.31"
+croner = "5.0" # Adjust the version as necessary
+chrono = "0.4"
 # Optionally
-# chrono_tz = "0.8.4"
+# chrono-tz = "0.10"
 ```
 
 **Usage Examples:**
@@ -91,9 +100,10 @@ chrono = "0.4.31"
    ```rust
    use croner::Cron;
    use chrono::Local;
+   use std::str::FromStr as _;
 
    fn main() {
-       let cron = Cron::new("18 * * * 5").parse().expect("Couldn't parse cron string");
+       let cron = Cron::from_str("18 * * * 5").expect("Couldn't parse cron string");
        let time = Local::now();
        let matches = cron.is_time_matching(&time).unwrap();
        let next = cron.find_next_occurrence(&time, false).unwrap();
@@ -105,11 +115,12 @@ chrono = "0.4.31"
 
    ```rust
    use croner::Cron;
-   use chrono::{Local, TimeZone};
+   use chrono::Local;
    use chrono_tz::Tz;
+   use std::str::FromStr as _;
 
    fn main() {
-       let cron = Cron::new("18 * * * 5").parse().expect("Couldn't parse cron string");
+       let cron = Cron::from_str("18 * * * 5").expect("Couldn't parse cron string");
        let est_timezone: Tz = "America/New_York".parse().expect("Invalid timezone");
        let time_est = Local::now().with_timezone(&est_timezone);
        let next_est = cron.find_next_occurrence(&time_est, false).unwrap();
@@ -120,17 +131,18 @@ chrono = "0.4.31"
 3. **Calculating Specific Occurrences (e.g., New Year's Eve on a Friday):**
 
    ```rust
-   use croner::Cron;
+   use croner::parser::{CronParser, Seconds};
    use chrono::Local;
 
    fn main() {
-       let cron = Cron::new("0 0 0 31 12 FRI")
-           .with_seconds_optional()
-           .with_dom_and_dow()
-           .parse()
+       let cron = CronParser::builder()
+           .seconds(Seconds::Optional)
+           .dom_and_dow(true)
+           .build()
+           .parse("0 0 0 31 12 FRI")
            .expect("Couldn't parse cron string");
        let time = Local::now();
-       for time in cron.iter_from(time).take(5) {
+       for time in cron.iter_after(time).take(5) {
            println!("{}", time);
        }
    }

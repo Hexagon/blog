@@ -2,19 +2,23 @@
 title: Conclusion and Future Enhancements
 part: 7
 intro: "Welcome to the grand finale of our Detris series, where we've been guiding you through the creation of a full-featured Tetris game using Deno."
+updated: "2026-12-13T23:00:00Z"
 ---
 
 ## Starting the game
 
-Now you have a complete Tetris game, start the server using Deno. The
-`--unstable` flag is required as Deno KV is not yet stabilized:
+Now you have a complete Tetris game, start the server using Deno. Deno KV is
+still unstable, so it has to be enabled with a flag:
 
-`deno run -A --unstable main.ts`
+`deno run -A --unstable-kv main.ts`
+
+_Updated 2026-12-13: the original command used `--unstable`, which was removed
+in Deno 2. The code itself was written for Deno 1 and has not been tested on
+Deno 2._
 
 Check out the
 [Detris GitHub repository](https://github.com/Hexagon/detris/blob/main/README.md),
-create an issue, or leave a comment below this article if you have any problems
-or feedback!
+or create an issue if you have any problems or feedback!
 
 ## What We've Built
 

@@ -12,14 +12,21 @@ tags:
 - nginx
 priority: 1.0
 intro: "In this step-by-step guide, you'll learn how to create a simple but cool webpage that shows mouse pointers of all its visitors. From setting up a Deno server to optional perks like keeping your app alive with Pup and serving it securely through Nginx."
-extra: "multi-pointer"
+updated: "2026-12-13T23:00:00Z"
 ---
+
+> [!WARNING]
+> **Updated 2026-12-13:** the live demo that used to run on this page has been
+> shut down. The guide was written for Deno 1 and the oak framework. The
+> `--unstable` flag below was removed in Deno 2 and is no longer needed, and the
+> Pup commands are updated, but the rest is kept as written. Today you would
+> probably use `Deno.serve()` with its built-in WebSocket upgrade instead of oak.
 
 ## Install Deno
 
 First, to start, you need to install Deno on your computer. Follow the steps
 given on
-[this page](https://deno.land/manual@v1.36.4/getting_started/installation).
+[this page](https://docs.deno.com/runtime/getting_started/installation/).
 
 ### Create Main TypeScript File (main.ts)
 
@@ -145,7 +152,7 @@ following content:
 ```json
 {
   "tasks": {
-    "serve": "deno run -A --unstable main.ts"
+    "serve": "deno run -A main.ts"
   }
 }
 ```
@@ -327,7 +334,7 @@ document.addEventListener("DOMContentLoaded", function (event) {
 
 Open your terminal and navigate to your project folder. Run the server with:
 
-`deno run -A --unstable main.ts`
+`deno run -A main.ts`
 
 Your server should start running, and you can visit http://localhost:19192/ to
 see it in action.
@@ -344,7 +351,7 @@ process manager for Deno. Follow the installation steps and usage guide at
 Create a pup.json file with the specified content and run the following commands
 to keep your server alive:
 
-`pup install --name pointer-server-service`
+`pup enable-service --name pointer-server-service`
 
 To check the status (provided you use systemd I am):
 

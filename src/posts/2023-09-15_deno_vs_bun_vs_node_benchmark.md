@@ -10,7 +10,14 @@ tags:
   - benchmark
 priority: 1.0
 intro: "Following our recent deep dive into the feature sets of JavaScript runtimes, I decided to put them to the test in terms of raw performance. I created a new benchmarking tool called [jsrbench](https://github.com/hexagon/jsrbench) to provide a clearer picture of the performance of Deno, Bun, and Node.js under equivalent conditions. I also use another of my tools called [primer](https://github.com/hexagon/primer) to compare performance of prime number calculation using different approaches."
+updated: "2026-12-13T23:00:00Z"
 ---
+
+> [!NOTE]
+> **Updated 2026-12-13:** these benchmarks were run in September 2023 with the
+> runtime versions of that time. All three runtimes have changed a lot since,
+> so treat the numbers as history rather than as a current comparison. A broken
+> source link was replaced with an archived copy.
 
 ## Web Performance
 
@@ -34,7 +41,7 @@ import express from "express";
 
 const app = express();
 
-// Implementation based of example 4 from https://flexiple.com/javascript/isprime-javascript/
+// Implementation based of example 4 from https://flexiple.com/javascript/isprime-javascript/ (page removed, see web.archive.org)
 // Modified with BigInt and removed NaN/Infinity checks
 const checkPrime = function (n) {
   if (n % 1n || n < 2n) return 0;
@@ -206,7 +213,8 @@ runtimes:
 - WASM built using AssemblyScript (AS WASM)
 - WASM built using Emscripten (EMSDK WASM)
 - Optimized JavaScript based on
-  https://flexiple.com/javascript/isprime-javascript/
+  [an example from flexiple.com](https://web.archive.org/web/20231014185422/https://flexiple.com/javascript/isprime-javascript)
+  (archived copy, the original page is gone)
 - Simple JavaScript
 
 The test case was to find all primes between 3000000000-3000001000.

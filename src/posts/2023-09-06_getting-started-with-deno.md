@@ -15,9 +15,16 @@ intro: "If you're into JavaScript or TypeScript, you've probably heard about
 Deno. It's an exciting new runtime that's often described as a more secure and simpler
 alternative to Node.js. In this blog post, we'll go over what makes Deno awesome
 and how to get started."
-updated: "2023-09-22T17:00:00.000+0200"
+updated: "2026-12-13T23:00:00Z"
 enable_toc: true
 ---
+
+> [!NOTE]
+> **Updated 2026-12-13** for Deno 2: packages come from JSR instead of
+> deno.land/x, `deno install` needs `-g` for global scripts, `deno bundle` takes
+> `-o` for the output file, the standard library lives at
+> [jsr.io/@std](https://jsr.io/@std), and documentation links point to
+> [docs.deno.com](https://docs.deno.com/runtime/).
 
 ## Why Deno?
 
@@ -44,7 +51,8 @@ code to a binary.
 
 It has a built-in Key/Value-store, which allows you to access a JavaScript
 friendly database with only a few lines of code. In custom deployments, it's
-based on SQLite, if using Deno Deploy, it uses a cloud based store.
+based on SQLite, if using Deno Deploy, it uses a cloud based store. Deno KV is
+still marked unstable, so it needs the `--unstable-kv` flag.
 
 **Backwards Compatible**
 
@@ -66,14 +74,14 @@ Installing Deno is a breeze:
 
 **Using Shell (macOS and Linux):**
 
-`curl -fsSL https://deno.land/x/install/install.sh | sh`
+`curl -fsSL https://deno.land/install.sh | sh`
 
 **Using PowerShell (Windows):**
 
 `irm https://deno.land/install.ps1 | iex`
 
 If you prefer other ways to install, check out the
-[official documentation](https://deno.land/manual@v1.36.4/getting_started/installation).
+[official documentation](https://docs.deno.com/runtime/getting_started/installation/).
 
 ## Hello Deno!
 
@@ -96,23 +104,25 @@ covering everything from the basics to advanced topics.
 
 ## Importing Packages
 
-Deno can use any JavaScript/TypeScript module simply by importing them directly
-from an url, and has its own package register at
-[deno.land/x](https://deno.land/x).
+Deno has its own package registry, [JSR](https://jsr.io), and can also import
+modules directly from a URL. Add a package to your project with `deno add`:
+
+```sh
+deno add jsr:@hexagon/croner
+```
 
 Let's take a basic example:
 
 ```javascript
-import { Cron } from "https://deno.land/x/croner@7.0.1/dist/croner.js";
+import { Cron } from "@hexagon/croner";
 
 // Run a function at the interval defined by a cron expression
-const job = Cron("*/5 * * * * *", () => {
+const job = new Cron("*/5 * * * * *", () => {
   console.log("This will run every fifth second");
 });
 ```
 
-Deno can also use popular npm packages not yet available natively to Deno
-through the `npm:`-specifier:
+Deno can also use npm packages through the `npm:`-specifier:
 
 ```javascript
 // @deno-types="npm:@types/express@4.17.15"
@@ -186,10 +196,12 @@ deno lint myfile.ts
 ### Bundling and Compiling
 
 Deno also allows you to bundle and compile your TypeScript or JavaScript code
-easily with the `deno bundle` and `deno compile` commands, respectively:
+easily with the `deno bundle` and `deno compile` commands, respectively
+(`deno bundle` was removed in Deno 2.0 and came back, as an experimental
+command, in a later 2.x release):
 
 ```sh
-deno bundle myscript.ts output.bundle.js
+deno bundle -o output.bundle.js myscript.ts
 ```
 
 ```sh
@@ -211,10 +223,10 @@ Deno enables you to install scripts as executables using the `deno install`
 command. It’s great for creating CLI tools:
 
 ```sh
-deno install -n mycli myscript.ts
+deno install -g -n mycli myscript.ts
 ```
 
-Explore the [official documentation](https://deno.land/manual/tools) for more
+Explore the [official documentation](https://docs.deno.com/runtime/reference/cli/) for more
 advanced use cases and additional information.
 
 ## Configuring Deno with `deno.json`
@@ -254,7 +266,7 @@ set up specific permissions or environment variables that your project needs to
 run correctly.
 
 Remember to consult the
-[official documentation](https://deno.land/manual/configuration) to understand
+[official documentation](https://docs.deno.com/runtime/fundamentals/configuration/) to understand
 all the available configuration options and to set up the `deno.json` file
 according to your project needs.
 
@@ -314,13 +326,13 @@ deno compile
 ### Prefer Deno Standard Library
 
 When possible, prefer using modules from the
-[Deno standard library](https://deno.land/std) as they are well-maintained,
+[Deno standard library](https://jsr.io/@std) as they are well-maintained,
 tested, and optimized for Deno.
 
 ## Looking Ahead: Deno 2.0
 
-There's a lot of chatter about Deno 2.0, which is rumored to be coming out later
-this year. I can't wait to see what new features and improvements it'll bring.
+_Update: Deno 2.0 was released in October 2024, with backwards compatibility
+with Node.js and npm, `package.json` support and JSR as the main registry._
 
 ## Deno resources
 
@@ -328,7 +340,7 @@ If you're looking for inspiration, you can check out some other write ups on
 Deno:
 
 - [Building a blog using Lume and Deno](https://hexagon.56k.guru/posts/building-a-blog-using-lume/)
-  (hexagon.56k.guru)
+  (hexagon.56k.guru, written for Lume 1 and Deno 1)
 - [Building a Web-based Tetris game using Deno](https://hexagon.56k.guru/posts/deno-tetris/introduction-to-deno-tetris/)
   (hexagon.56k.guru)
 - [Building a Discord Bot with Deno and Harmony](https://pinta.land/posts/deno-discord-bot/)
@@ -336,9 +348,9 @@ Deno:
 
 Other good Deno resources to check out:
 
-- [Official Deno Manual](https://deno.land/manual/introduction) (deno.land)
-- [Setting up Visual Studio Code for Deno](https://deno.land/manual/references/vscode_deno)
-  (deno.land)
+- [Official Deno Manual](https://docs.deno.com/runtime/) (docs.deno.com)
+- [Setting up Visual Studio Code for Deno](https://docs.deno.com/runtime/reference/vscode/)
+  (docs.deno.com)
 - [Deno vs. Bun vs. Node.js: A Feature Comparison](https://hexagon.56k.guru/posts/deno-vs-bun-vs-node/)
   (56k.guru)
 - [Deno vs. Bun vs. Node.js: A Speed Comparison](https://hexagon.56k.guru/posts/deno-vs-bun-vs-node-benchmark/)

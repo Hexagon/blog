@@ -523,3 +523,9 @@ footer .eof a:hover { color: var(--accent); }
 .related a { font-weight: 600; text-decoration: none; }
 .related a:hover { color: var(--accent); }
 .related p { margin: 0.25rem 0 0; line-height: 1.5; color: var(--muted-color); font-size: 0.9em; }
+
+/* GitHub-style alerts (> [!NOTE], > [!WARNING]) */
+blockquote[class^="markdown-alert"] { border-left-width: 4px; border-left-style: solid; font-size: 0.95em; }
+blockquote[class^="markdown-alert"] p:last-child { margin-bottom: 0; }
+.markdown-alert-note, .markdown-alert-tip { border-left-color: var(--accent); }
+.markdown-alert-warning, .markdown-alert-caution, .markdown-alert-important { border-left-color: #d29922; }
