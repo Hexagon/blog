@@ -1,7 +1,7 @@
 {% if series.tag %}
     <section>
-    {% set nextPart = search.nextPage(url, series.tag, "part") %}
-    {% set previousPart = search.previousPage(url, series.tag, "part")  %}
+    {% set nextPart = search.next(url, series.tag, "part") %}
+    {% set previousPart = search.previous(url, series.tag, "part")  %}
     {% if previousPart %}
         <i class="fas fa-angle-left"></i>
         <a class="spaced-link" href="{{ previousPart.url }}">{{ previousPart.title_short or previousPart.title }}</a>
@@ -13,11 +13,11 @@
         <a class="spaced-link" href="{{ nextPart.url }}">{{ nextPart.title_short or nextPart.title }}</a>
         <i class="fas fa-angle-right"></i>
     {% endif %}
-    <section>
+    </section>
 {% else %}
     <section>
-    {% set nextPart = search.nextPage(url, "standalone", "date=desc" ) %}
-    {% set previousPart = search.previousPage(url, "standalone", "date=desc" ) %}
+    {% set nextPart = search.next(url, "standalone", "date=desc" ) %}
+    {% set previousPart = search.previous(url, "standalone", "date=desc" ) %}
     {% if previousPart %}
         <i class="fas fa-angle-left"></i>
         <a class="spaced-link" href="{{ previousPart.url }}">{{ previousPart.title_short or previousPart.title }}</a>
@@ -29,5 +29,5 @@
         <a class="spaced-link" href="{{ nextPart.url }}">{{ nextPart.title_short or nextPart.title }}</a>
         <i class="fas fa-angle-right"></i>
     {% endif %}
-    <section>
+    </section>
 {% endif %}

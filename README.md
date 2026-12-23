@@ -30,8 +30,7 @@ ombryt serve
 ombryt build
 ```
 
-To publish on the server, `scripts/site.sh build`, then `stage` and `deploy` (what `deno task build`, `stage`
-and `deploy` did).
+To publish on the server, `scripts/site.sh build`, then `stage` and `deploy`.
 
 ## Directory Structure
 

@@ -24,6 +24,7 @@ content = "intro"
 exclude_tags = ["post", "standalone", "index"]
 
 [metas]
+image = "/img/og_image.webp"
 json_ld = true
 
 [llms]

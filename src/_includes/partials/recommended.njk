@@ -2,11 +2,11 @@
 <nav>
     <h4>Latest Posts</h4>
     <ul>
-    {% for subpost in search.pages("standalone", "date=desc") %}{% if loop.index <= 8 %}
+    {% for subpost in search.pages("standalone", "date=desc", 8) %}
         <li>
             <a class="{% if subpost.url == url %}link-secondary{% endif %}" href="{{ subpost.url }}">{{ subpost.title_short or subpost.title }}</a>
         </li>
-    {% endif %}{% endfor %}
+    {% endfor %}
         <li><a href="/archive/">All posts →</a></li>
     </ul>
 </nav>
