@@ -1,31 +1,6 @@
 ---
 layout: layout/body.njk
 ---
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": {{ page.title | dump | safe }},
-  "description": {{ ((page.intro if page.series else page.description) or page.intro or "") | dump | safe }},
-  "url": {{ (url | url(true)) | dump | safe }},
-  "mainEntityOfPage": {{ (url | url(true)) | dump | safe }},
-  "datePublished": "{{ page.date | date('ISO') }}",
-  "dateModified": "{{ (page.updated or page.date) | date('ISO') }}",
-  {% if page.metas and page.metas.image %}"image": {{ page.metas.image | dump | safe }},{% endif %}
-  "keywords": "{% for t in page.tags %}{% if t not in ["standalone", "post", "index"] %}{{ t }},{% endif %}{% endfor %}",
-  "author": {
-    "@type": "Person",
-    "name": "Hexagon",
-    "url": "https://hexagon.56k.guru"
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "Hexagon",
-    "url": "https://hexagon.56k.guru"
-  }
-}
-</script>
-
 <div class="grid">
   <section>
     <div>

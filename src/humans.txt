@@ -12,8 +12,7 @@ Guest authors: https://hexagon.56k.guru/posts/guest-blogging-using-github/
 
 /* SITE */
 Language: English
-Built with: Lume (https://lume.land), Deno (https://deno.land)
-Search: Pagefind
+Built with: ombryt (https://ombryt.56k.guru)
 Source: https://github.com/hexagon/blog
 Feeds: https://hexagon.56k.guru/feed.rss, https://hexagon.56k.guru/feed.json
 
