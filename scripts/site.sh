@@ -1,5 +1,5 @@
 #!/bin/sh
-# What the Deno tasks did, with ombryt:
+# Builds and publishes the site on the server:
 #   scripts/site.sh build    build, and copy the site to /var/www/hexagon.56k.guru/_site
 #   scripts/site.sh stage    copy _site to _stage
 #   scripts/site.sh deploy   copy _stage to _prod
