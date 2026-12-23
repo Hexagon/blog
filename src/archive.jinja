@@ -2,10 +2,13 @@
 layout: archive.njk
 title: Hexagon's Blog - Archive
 url: /archive/
+description: "All posts on Hexagon's Blog, newest first, with every tag."
 priority: 0.7
 taxonomy:
   key: tags
   query: post
   exclude: [standalone, post, index, guide-to-js, deno-tetris-guide, guide-to-rust]
   url: /archive/{term}/
+  title: "Posts about {term} - Hexagon's Blog"
+  description: "Posts about {term} on Hexagon's Blog, newest first."
 ---
