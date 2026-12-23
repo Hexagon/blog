@@ -29,4 +29,4 @@ json_ld = true
 [llms]
 enabled = true
 query = "post"
-description = "Hexagon's blog about open source projects like Croner, rootcard and Murmo, and about Rust, JavaScript, TypeScript, Deno, Linux servers, security and AI-assisted operations. [All posts by tag](https://hexagon.56k.guru/archive/), [RSS feed](https://hexagon.56k.guru/feed.rss)."
+description = "Hexagon's blog about open source projects like Croner, rootcard and Murmo, and about Rust, JavaScript, TypeScript, Deno, Linux servers, security and AI-assisted operations. [All posts by tag](https://hexagon.56k.guru/archive/)."
