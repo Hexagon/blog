@@ -259,6 +259,15 @@ a .badge, a.badge {
 .header-image {
   border-radius: 12px;
 }
+main video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+main audio {
+  width: 100%;
+}
 .hl-code {
   border-radius: 8px;
 }
