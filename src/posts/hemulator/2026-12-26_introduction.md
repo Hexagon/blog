@@ -1,13 +1,13 @@
 ---
 title: "Hemulator: learning how consoles work by building them"
 title_short: "Learning by building consoles"
-description: "Hemulator is a free, open source emulator in Rust that covers 20 systems in one program. How it began as a family project, how it is built, and how we know that a chip is right."
+description: "Hemulator is a free, open source emulator in Rust that covers 22 systems in one program. How it began as a family project, how it is built, and how we know that a chip is right."
 part: 1
 tags:
   - nes
   - chip-8
   - ai
-intro: "**[Hemulator](https://hemulator.56k.guru)** started on 17 December 2025 as an empty Rust workspace and a small part of a NES. A year later it is one program that emulates 20 systems. This is the first post in a short series about it."
+intro: "**[Hemulator](https://hemulator.56k.guru)** started on 17 December 2025 as an empty Rust workspace and a small part of a NES. A year later it is one program that emulates 22 systems. This is the first post in a short series about it."
 ---
 
 ### How it started
@@ -18,15 +18,15 @@ Hemulator is our shared project for finding out. The goal was never to beat the 
 
 How we build it has changed on the way. It began half by hand, with AI as a helper. Today the work is fully automated with AI agents: we decide what to build next, and they write the code, test it and write it down.
 
-### One program, 20 systems
+### One program, 22 systems
 
 Hemulator is a free and open source emulator for Windows and Linux. [Oliodh](https://github.com/Oliodh) and I maintain it. Instead of one emulator for each machine, there is one program with one set of controls, filters and settings:
 
 | Status | Systems |
 |---|---|
 | Fully working | NES, Game Boy, Atari 2600, Atari 5200, Master System, Game Gear, SG-1000 / SC-3000, CHIP-8 |
-| Works, with known gaps | SNES, Game Boy Color, Game Boy Advance, ColecoVision, C64, MSX and MSX2, Mega Drive, N64, PlayStation, Game & Watch, PC |
-| In development | Atari 7800, Nintendo DS, Saturn |
+| Works, with known gaps | SNES, Game Boy Color, Game Boy Advance, ColecoVision, C64, MSX and MSX2, Mega Drive, N64, PlayStation, Saturn, Game & Watch, PC |
+| In development | Atari 400/800, XL and XE, Atari 7800, Nintendo DS |
 
 "Known gaps" is meant literally. The [list of systems](https://hemulator.56k.guru/user/systems/) says what is missing in each of them, and the status bar shows which parts of the running machine are emulated as hardware and which are shortcuts.
 
@@ -63,7 +63,7 @@ The code is on [GitHub](https://github.com/Hexagon/hemulator) under the MIT lice
 
 Test programs only get us so far, so we would also like to know how real games run. If you try one, please fill in a [game report](https://github.com/Hexagon/hemulator/issues/new?template=game_report.yml), also when everything works. Games that work are added to the [compatibility list](https://hemulator.56k.guru/user/compatibility/) on the documentation site, and a report about a problem stays open as an issue until it is solved. A report takes a minute or two, and needs a GitHub account.
 
-One of the 20 systems is not like the others. It has no cartridges, hundreds of parts, and an operating system that asks for a printer. The PC is the subject of [part 2](/posts/hemulator/dial-up/).
+One of the 22 systems is not like the others. It has no cartridges, hundreds of parts, and an operating system that asks for a printer. The PC is the subject of [part 2](/posts/hemulator/dial-up/).
 
 ---
 
