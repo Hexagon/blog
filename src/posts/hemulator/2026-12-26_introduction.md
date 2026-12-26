@@ -10,6 +10,14 @@ tags:
 intro: "**[Hemulator](https://hemulator.56k.guru)** started on 17 December 2025 as an empty Rust workspace and a small part of a NES. A year later it is one program that emulates 20 systems, and one of them is a PC that installs Windows 95. This is the first post in a short series about it."
 ---
 
+### How it started
+
+My son is interested in old consoles, and had built a CHIP-8 emulator of his own. CHIP-8 is where many people begin: a tiny machine from the 1970s that never existed as hardware, small enough to understand all of. The natural next question was how the real consoles work.
+
+Hemulator is our shared project for finding out. The goal was never to beat the emulators that already exist. It was to learn how they work, by building one.
+
+How we build it has changed on the way. It began half by hand, with AI as a helper. Today the work is fully automated with AI agents: we decide what to build next, and they write the code, test it and write it down.
+
 ### One program, 20 systems
 
 Hemulator is a free and open source emulator for Windows and Linux. [Oliodh](https://github.com/Oliodh) and I maintain it. Instead of one emulator for each machine, there is one program with one set of controls, filters and settings:
@@ -30,7 +38,7 @@ Old machines share parts. A Z80 sits in the Master System, the ColecoVision, the
 
 That pays off twice. A bug that is fixed in a chip is fixed in every machine that has it, and a new system can start with parts that already work.
 
-It is also a good fit for working with AI agents, and much of the code is written with them: GitHub Copilot at first, and now Claude. A chip has a data sheet, and often a test suite made by people who measured the real thing. "Does it pass?" is a much better question than "does it look right?".
+It is also why the AI agents, GitHub Copilot at first and now Claude, can do so much of the work. A chip has a data sheet, and often a test suite made by people who measured the real thing. "Does it pass?" is a much better question than "does it look right?".
 
 ### The PC that would not start Windows
 
