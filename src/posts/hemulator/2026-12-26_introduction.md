@@ -61,7 +61,7 @@ Download Hemulator from [hemulator.56k.guru](https://hemulator.56k.guru/download
 
 The code is on [GitHub](https://github.com/Hexagon/hemulator) under the MIT license, and [bug reports](https://github.com/Hexagon/hemulator/issues) are welcome.
 
-Test programs only get us so far, so we would also like to know how real games run. If you try one, please fill in a [game report](https://github.com/Hexagon/hemulator/issues/new?template=game_report.yml), also when everything works. It takes a minute or two, and needs a GitHub account.
+Test programs only get us so far, so we would also like to know how real games run. If you try one, please fill in a [game report](https://github.com/Hexagon/hemulator/issues/new?template=game_report.yml), also when everything works. Games that work are added to the [compatibility list](https://hemulator.56k.guru/user/compatibility/) on the documentation site, and a report about a problem stays open as an issue until it is solved. A report takes a minute or two, and needs a GitHub account.
 
 One of the 20 systems is not like the others. It has no cartridges, hundreds of parts, and an operating system that asks for a printer. The PC is the subject of [part 2](/posts/hemulator/dial-up/).
 
