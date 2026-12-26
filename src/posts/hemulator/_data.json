@@ -2,7 +2,7 @@
   "layout": "post.njk",
   "priority": 1.0,
   "metas": {
-    "image": "https://hexagon.56k.guru/img/hemulator/hemulator_og.webp"
+    "image": "https://hexagon.56k.guru/img/og_image.webp"
   },
   "series": {
     "title": "Building Hemulator",
