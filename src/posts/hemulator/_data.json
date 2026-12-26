@@ -1,0 +1,18 @@
+{
+  "layout": "post.njk",
+  "priority": 1.0,
+  "metas": {
+    "image": "https://hexagon.56k.guru/img/hemulator/hemulator_og.webp"
+  },
+  "series": {
+    "title": "Building Hemulator",
+    "tag": "building-hemulator"
+  },
+  "tags": [
+    "hemulator",
+    "emulation",
+    "retro",
+    "rust",
+    "building-hemulator"
+  ]
+}
