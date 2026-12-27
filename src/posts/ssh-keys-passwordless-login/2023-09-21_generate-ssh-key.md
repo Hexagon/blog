@@ -3,7 +3,7 @@ title: Creating and Managing SSH Keys
 title_short: Creating SSH Keys
 part: 2
 priority: 1.0
-updated: "2023-09-21T00:00:01Z"
+updated: "2026-12-27T12:00:00Z"
 intro: "Delve deeper into the creation and management of SSH keys, learning about passphrase protection and the differences between public and private keys."
 ---
 
@@ -124,8 +124,8 @@ The exact appearance might vary slightly depending on the version and platform.
 
 ### Common `ssh-keygen` flags
 
-- `-t`: Specifies the type of key to be created. Common types are `rsa`, `dsa`,
-  `ecdsa`, and `ed25519`.
+- `-t`: Specifies the type of key to be created. Common types are `rsa`, `ecdsa`,
+  and `ed25519`.
 - `-b`: Defines the number of bits in the key. Common values for RSA keys are
   `2048` or `4096`.
 - `-f`: Specifies the filename of the key file.

@@ -45,7 +45,7 @@ separately.
 In a single-player game, you only need to check if there's one player. For
 multiplayer, you'll need to check for the required number of players:
 
-```javascript
+```typescript
 checkRequirements(): boolean {
   return (this.players.length >= 2);
 }
@@ -70,7 +70,7 @@ The act method in single-player mode is straightforward; it directly manipulates
 the game state. In multiplayer, you'll have to identify which player initiated
 the action:
 
-```javascript
+```typescript
 public act(player: Player, key: string, state: boolean): void {
   // Identify player and manipulate their specific game state
 }
@@ -81,7 +81,7 @@ public act(player: Player, key: string, state: boolean): void {
 In single-player, the iterate method updates the game state. For multiplayer,
 you'll need to iterate over each player's game state:
 
-```javascript
+```typescript
 iterate(): boolean {
   for (const player of this.players) {
     // Update each player's game state

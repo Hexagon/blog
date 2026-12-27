@@ -16,6 +16,7 @@ tags:
 priority: 1.0
 metas:
   image: "https://hexagon.56k.guru/img/murmo_bridge_og.webp"
+updated: "2026-12-27T12:00:00Z"
 intro: "A few days ago I wrote about [Murmo](/posts/murmo/), the end-to-end encrypted messenger built on rootcard. Since then it has learned a new trick: bots. Any program can now write with Murmo users over plain HTTPS. And the first program I wanted to hook up was Claude, so it can tell me when it is done instead of me checking every five minutes."
 ---
 
@@ -178,8 +179,8 @@ What Murmo does is keep the damage small, and make it visible:
 - **A bot is its own account, never a device of yours.** Only what is written to
   the bot reaches it. Your other chats are as private as before.
 - **It is labelled.** The bot's device is named "Murmo Bridge", in its device
-  list and in the safety code. The messenger doesn't yet show more clearly that
-  a contact is a bot, and that is on the list.
+  list and in the safety code. The messenger marks a contact that is a bot
+  with "Bot" by its name.
 - **It has to ask first.** Nobody gets messages from a bot without accepting its
   request.
 - **It keeps little.** The bot's state, with its keys, contacts and waiting

@@ -8,7 +8,7 @@ tags:
   - bun
   - nodejs
 priority: 1.0
-updated: "2026-12-13T23:00:00Z"
+updated: "2026-12-27T12:00:00Z"
 intro: "Choosing a JavaScript runtime for your project? Then you've probably heard of Deno, Bun, and Node.js. They are all good, but each has its own set of features and trade-offs. This guide will break them down by features, ease of use, security, and other considerations."
 ---
 
@@ -20,17 +20,17 @@ Let's examine each runtime through this table:
 | Upgrader                       |        <i class="fa-solid fa-square-check green"></i>        |       <i class="fa-solid fa-square-check green"></i>        |                         <i class="fa-solid fa-square-xmark red"></i>                          |
 | Single Executable Installation |        <i class="fa-solid fa-square-check green"></i>        |       <i class="fa-solid fa-square-check green"></i>        |                         <i class="fa-solid fa-square-xmark red"></i>                          |
 | LSP                            |        <i class="fa-solid fa-square-check green"></i>        |        <i class="fa-solid fa-square-xmark red"></i>         |                         <i class="fa-solid fa-square-xmark red"></i>                          |
-| REPL                           |        <i class="fa-solid fa-square-check green"></i>        |      <i class="fa-regular fa-square-check green"></i>       |                        <i class="fa-solid fa-square-check green"></i>                         |
-| Compiler                       |        <i class="fa-solid fa-square-check green"></i>        |       <i class="fa-solid fa-square-check green"></i>        |                         <i class="fa-solid fa-square-xmark red"></i>                          |
-| Persistent Storage Driver      | <i class="fa-solid fa-square-check green" alt="Deno KV"></i> | <i class="fa-solid fa-square-check green" alt="SQLite"></i> | <i class="fa-solid fa-square-xmark red" alt="Only available through third party modules"></i> |
+| REPL                           |        <i class="fa-solid fa-square-check green"></i>        |        <i class="fa-solid fa-square-check green"></i>       |                        <i class="fa-solid fa-square-check green"></i>                         |
+| Compiler                       |        <i class="fa-solid fa-square-check green"></i>        |       <i class="fa-solid fa-square-check green"></i>        |                            <i class="fa-solid fa-flask purple"></i>                           |
+| Persistent Storage Driver      | <i class="fa-solid fa-square-check green" alt="Deno KV"></i> | <i class="fa-solid fa-square-check green" alt="SQLite"></i> |                     <i class="fa-solid fa-flask purple" alt="SQLite"></i>                     |
 | **Testing**                    |                                                              |                                                             |                                                                                               |
 | Benchmark Runner               |        <i class="fa-solid fa-square-check green"></i>        |           <i class="fa-solid fa-cube orange"></i>           |                            <i class="fa-solid fa-cube orange"></i>                            |
-| Test Runner                    |        <i class="fa-solid fa-square-check green"></i>        |       <i class="fa-solid fa-square-check green"></i>        |             <i class="fa-solid fa-cube green" alt="Stable since Node.js 20"></i>              |
+| Test Runner                    |        <i class="fa-solid fa-square-check green"></i>        |       <i class="fa-solid fa-square-check green"></i>        |                         <i class="fa-solid fa-square-check green"></i>                        |
 | **OS/Platform Support**        |                                                              |                                                             |                                                                                               |
 | Linux                          |        <i class="fa-solid fa-square-check green"></i>        |       <i class="fa-solid fa-square-check green"></i>        |                        <i class="fa-solid fa-square-check green"></i>                         |
 | Mac OS                         |        <i class="fa-solid fa-square-check green"></i>        |       <i class="fa-solid fa-square-check green"></i>        |                        <i class="fa-solid fa-square-check green"></i>                         |
 | Windows                        |        <i class="fa-solid fa-square-check green"></i>        |       <i class="fa-solid fa-square-check green"></i>        |                        <i class="fa-solid fa-square-check green"></i>                         |
-| ARM64                          |           <i class="fa-solid fa-flask purple"></i>           |          <i class="fa-solid fa-flask purple"></i>           |                        <i class="fa-solid fa-square-check green"></i>                         |
+| ARM64                          |        <i class="fa-solid fa-square-check green"></i>        |        <i class="fa-solid fa-square-check green"></i>       |                        <i class="fa-solid fa-square-check green"></i>                         |
 | **Package Management**         |                                                              |                                                             |                                                                                               |
 | package.json Compatibility     |        <i class="fa-solid fa-square-check green"></i>        |       <i class="fa-solid fa-square-check green"></i>        |                        <i class="fa-solid fa-square-check green"></i>                         |
 | NPM Opt-out                    |        <i class="fa-solid fa-square-check green"></i>        |        <i class="fa-solid fa-square-xmark red"></i>         |                         <i class="fa-solid fa-square-xmark red"></i>                          |
@@ -39,12 +39,12 @@ Let's examine each runtime through this table:
 | **Web API Compatibility**      |                                                              |                                                             |                                                                                               |
 | Fetch                          |        <i class="fa-solid fa-square-check green"></i>        |       <i class="fa-solid fa-square-check green"></i>        |                        <i class="fa-solid fa-square-check green"></i>                         |
 | Web Crypto                     |        <i class="fa-solid fa-square-check green"></i>        |       <i class="fa-solid fa-square-check green"></i>        |                        <i class="fa-solid fa-square-check green"></i>                         |
-| Web Storage                    |        <i class="fa-solid fa-square-check green"></i>        |        <i class="fa-solid fa-square-xmark red"></i>         |                         <i class="fa-solid fa-square-xmark red"></i>                          |
+| Web Storage                    |        <i class="fa-solid fa-square-check green"></i>        |        <i class="fa-solid fa-square-xmark red"></i>         |                            <i class="fa-solid fa-flask purple"></i>                           |
 | WebSocket                      |        <i class="fa-solid fa-square-check green"></i>        |       <i class="fa-solid fa-square-check green"></i>        |                        <i class="fa-solid fa-square-check green"></i>                         |
 | Web Workers                    |        <i class="fa-solid fa-square-check green"></i>        |       <i class="fa-solid fa-square-check green"></i>        |                         <i class="fa-solid fa-square-xmark red"></i>                          |
 | Import Maps                    |        <i class="fa-solid fa-square-check green"></i>        |        <i class="fa-solid fa-square-xmark red"></i>         |                         <i class="fa-solid fa-square-xmark red"></i>                          |
 | **Security**                   |                                                              |                                                             |                                                                                               |
-| Permissions Model              |        <i class="fa-solid fa-square-check green"></i>        |        <i class="fa-solid fa-square-xmark red"></i>         |                           <i class="fa-solid fa-flask purple"></i>                            |
+| Permissions Model              |        <i class="fa-solid fa-square-check green"></i>        |        <i class="fa-solid fa-square-xmark red"></i>         |                         <i class="fa-solid fa-square-check green"></i>                        |
 | trustedDependencies            |         <i class="fa-solid fa-square-xmark red"></i>         |       <i class="fa-solid fa-square-check green"></i>        |                         <i class="fa-solid fa-square-xmark red"></i>                          |
 | **Developer Tools**            |                                                              |                                                             |                                                                                               |
 | Code Formatter                 |        <i class="fa-solid fa-square-check green"></i>        |           <i class="fa-solid fa-cube orange"></i>           |                            <i class="fa-solid fa-cube orange"></i>                            |
@@ -54,13 +54,13 @@ Let's examine each runtime through this table:
 | Bundler                        |        <i class="fa-solid fa-square-check green"></i>        |       <i class="fa-solid fa-square-check green"></i>        |                            <i class="fa-solid fa-cube orange"></i>                            |
 | Dependency Viewer              |        <i class="fa-solid fa-square-check green"></i>        |           <i class="fa-solid fa-cube orange"></i>           |                            <i class="fa-solid fa-cube orange"></i>                            |
 | **Language Support**           |                                                              |                                                             |                                                                                               |
-| TypeScript / TSX               |        <i class="fa-solid fa-square-check green"></i>        |       <i class="fa-solid fa-square-check green"></i>        |                            <i class="fa-solid fa-cube orange"></i>                            |
+| TypeScript / TSX               |        <i class="fa-solid fa-square-check green"></i>        |       <i class="fa-solid fa-square-check green"></i>        |                            <i class="fa-solid fa-flask purple"></i>                           |
 | **Metadata**                   |                                                              |                                                             |                                                                                               |
 | Initial Release                |                             2018                             |                            2021                             |                                             2009                                              |
-| Current Version                |                            2.9.9                             |                           1.4.5                            |                                            26.15.0                                            |
-| LTS Version                    |                              -                               |                              -                              |                                            26.15.0                                           |
+| Current Version                |                            2.9.10                            |                           1.5.0                            |                                            26.15.1                                            |
+| LTS Version                    |                              -                               |                              -                              |                                           26.15.1                                            |
 | Original Author                |                          Ryan Dahl                           |                        Jarred Sumner                        |                                           Ryan Dahl                                           |
-| Ownership                      |                        Deno Land Inc.                        |                            Oven                             |                                       OpenJS Foundation                                       |
+| Ownership                      |                        Deno Land Inc.                        |                          Anthropic                          |                                       OpenJS Foundation                                       |
 | License                        |                         MIT License                          |                         MIT License                         |                                          MIT License                                          |
 
 <i class="fa-solid fa-square-check green"></i> = Built-In
@@ -74,18 +74,21 @@ Let's examine each runtime through this table:
 As this table doesn't cover every single aspect, here are some noteworthy
 points:
 
-- Node.js has started to implement a permissions model, available under a
-  experimental flag in
-  [Node 20](https://nodejs.org/en/blog/announcements/v20-release-announce).
+- Node.js has a [permissions model](https://nodejs.org/api/permissions.html),
+  enabled with the `--permission` flag. It is off by default.
+- Node.js runs TypeScript by stripping the types, but not TSX.
 - Node.js does have an external dependency view through `NPM list`.
 - Node.js has an alternative approach to Web Workers called `Worker Threads`.
-- Bun has a semi-built-in REPL, which is downloaded on demand.
 - While Deno lacks a traditional built-in package manager, it does facilitate
   automatic package installations through URL imports, specifier imports,
   import_map, and package.json.
 
 **Updates**
 
+- _2026-12-27: Version numbers updated (Deno 2.9.10, Bun 1.5.0, Node.js 26.15.1
+  LTS). Corrected for Node.js: test runner, permissions model, TypeScript,
+  SQLite, Web Storage and single executables. Corrected for Bun: REPL and
+  ownership. Corrected for Deno and Bun: ARM64._
 - _2026-12-13: Version numbers updated (Deno 2.9.9, Bun 1.4.5, Node.js 26.15.0
   LTS). The feature rows were last reviewed in October 2024, and all three
   runtimes have added features since, so check the official documentation for
@@ -147,7 +150,7 @@ blocked by default, and you enable the features you need.
 
 Bun is a more recent entry in the JavaScript runtime ecosystem released in 2021.
 It focuses on developer experience, modern JavaScript practices and high
-performance. It's built on top of JavaScriptCore and Zig.
+performance. It's built on top of JavaScriptCore and written in Rust.
 [(wikipedia)](https://en.wikipedia.org/wiki/Bun_(software))
 
 **Features**
@@ -211,8 +214,8 @@ overcome challenges.
 
 Historically, Node.js received criticism for its approach to security,
 especially regarding packages. However, the community and maintainers have
-significantly improved this area. The permissions model is now being
-implemented, which might make Node.js more secure in the future.
+significantly improved this area. There is now also a permissions
+model, but it is off by default.
 
 Additionally, the maturity that comes from being tried and tested over time is a
 significant advantage that Node.js holds over more recent alternatives like Bun.

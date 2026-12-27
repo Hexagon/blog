@@ -190,7 +190,7 @@ configuration:"
 
 **rollup.config.js**
 
-```
+```javascript
 export default [
 	{
 		input: "./src/base64.single.js",
@@ -246,7 +246,7 @@ JavaScript package. It determines how your package is structured and behaves in
 different environments. Let's take a closer look at the key sections and their
 significance:
 
-```
+```json
 {
   /* ... your metadata ... */
 

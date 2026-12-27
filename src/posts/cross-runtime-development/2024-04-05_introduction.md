@@ -2,11 +2,9 @@
 title: "Cross-Runtime JavaScript: Introduction"
 title_short: "Introduction"
 part: 1
+updated: "2026-12-27T12:00:00Z"
 intro: "Kickstart your cross-runtime JavaScript journey! Learn the basics and why building code for all runtimes (Node.js, Deno, and Bun) matters."
 ---
-
-**You're visiting the staging area of hexagon.56k.guru, this is work in
-progress**
 
 Master the art of cross-runtime JavaScript development and build applications
 that run seamlessly in Node.js, Deno, and Bun. In this post, we'll explore the
@@ -57,9 +55,9 @@ await writeFile("output.txt", fileContents);
 
 3. Run it in any environment:
 
-- **Deno:** `deno run --allow-write main.ts`
-- **Bun:** `bun tun main.ts`
-- **Node:** `node main.ts`
+- **Deno:** `deno run --allow-write main.js`
+- **Bun:** `bun run main.js`
+- **Node:** `node main.js`
 
 Great! Now we have a small program, working the same way across all runtimes
 thanks to the Node-compatibility of Deno and Bun. In the next article, we'll

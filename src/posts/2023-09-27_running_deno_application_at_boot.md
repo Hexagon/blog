@@ -15,7 +15,7 @@ tags:
 priority: 1.0
 intro: Planning to host your Deno service or server on your own but unsure about how to launch it at system boot and ensure its uptime? This guide is here to help. Dive into Docker and Pup as robust options for managing Deno apps at system boot, guaranteeing their continuous operation, resilience, and monitoring.
 enable_toc: true
-updated: "2026-12-13T23:00:00Z"
+updated: "2026-12-27T12:00:00Z"
 ---
 
 > [!NOTE]
@@ -124,7 +124,7 @@ are often aged.
 Create a file named `Dockerfile` in your project directory to customize how your
 Deno application should run, here exposing port 1993 as an example:
 
-```bash
+```dockerfile
 # Use a specific Deno version from Docker Hub
 FROM denoland/deno:2
 
@@ -192,10 +192,13 @@ useful to automatically recover from container crashes or system reboots.
 
 ```bash
 # Run the Docker container as a background process
+# --name: Name the container for easier reference
+# --restart=always: Set the container to always restart
+# -p: Map the container port to the host port
 docker run -d \
-  --name my-app-instance \     # Name the container for easier reference
-  --restart=always \       # Set the container to always restart
-  -p 1993:1993 \           # Map the container port to the host port
+  --name my-app-instance \
+  --restart=always \
+  -p 1993:1993 \
   my-app
 ```
 

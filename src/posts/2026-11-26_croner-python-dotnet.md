@@ -14,6 +14,7 @@ tags:
 priority: 0.8
 metas:
   image: "https://hexagon.56k.guru/img/croner_python_dotnet_og.webp"
+updated: "2026-12-27T12:00:00Z"
 intro: "Croner started as a cron library for JavaScript, and later got a [Rust version](/posts/croner-for-rust/). It is now also available for Python and .NET, and both have reached their first stable releases."
 ---
 
@@ -27,7 +28,7 @@ the [Open Cron Pattern Standard](https://github.com/open-source-cron/ocps)
 
 - Repository: [github.com/Hexagon/croner-py](https://github.com/Hexagon/croner-py)
 - Package: [pypi.org/project/croner](https://pypi.org/project/croner/)
-- Current version: 1.2.0
+- Current version: 1.4.3
 
 ```bash
 pip install croner
@@ -54,7 +55,7 @@ functions can be scheduled.
 - Repository:
   [github.com/Hexagon/croner-dotnet](https://github.com/Hexagon/croner-dotnet)
 - Package: [nuget.org/packages/Croner](https://www.nuget.org/packages/Croner)
-- Current version: 1.0.0
+- Current version: 1.2.3
 
 ```sh
 dotnet add package Croner
