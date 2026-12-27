@@ -23,7 +23,7 @@ backend.
 We will only cover the important parts here, the full file is available at
 [https://github.com/Hexagon/detris/blob/main/assets/index.html](https://github.com/Hexagon/detris/blob/main/assets/index.html)
 
-```xml
+```html
 <!doctype html>
 <html>
   <!-- Head section: Sets up metadata, title, and links to stylesheets -->

@@ -122,7 +122,7 @@ utilize to maintain a consistent look across my site.
 For example, I have a `head.njk` file that includes all the essential HTML head
 tags.
 
-```xml
+```html
 <!doctype html>
 <html lang="{{ lang }}">
   <head>
@@ -150,7 +150,7 @@ preference, or maybe even custom styles?
 
 `base.njk` extends `head.njk` with a body for a normal page
 
-```xml
+```html
 ---
 layout: head.njk
 ---
@@ -171,7 +171,7 @@ layout: head.njk
 
 `nav.njk` defines the top bar.
 
-```xml
+```html
 <nav class="navbar navbar-expand-lg mb-5">
   <div class="container">
     <a class="navbar-brand" href="/">
@@ -201,7 +201,7 @@ layout: head.njk
 And for articles, I have a `post.njk` that also includes `head.njk` and has
 additional elements specific to articles and article series.
 
-```xml
+```html
 ---
 layout: base.njk
 ---
@@ -253,7 +253,7 @@ tags:
 
 Add this to `nav.yml`
 
-```xml
+```html
 <!-- Sidebar -->
 <div class="col-md-3">
     <!-- Current Series TOC -->

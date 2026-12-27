@@ -79,7 +79,7 @@ factory: TetrominoFactory;
 The game loop on the server keeps everything moving. It's responsible for
 updating the game board and then sending that updated state to the frontend.
 
-```javascript
+```typescript
 iterate(): boolean {
   const currentTime = new Date().getTime();
   // ... (other time-related code)
@@ -106,7 +106,7 @@ where the `iterateDelayMs()` method comes in. It calculates the time delay
 between each "tick" of the game loop. The delay gets smaller as you level up,
 making the game faster.
 
-```javascript
+```typescript
 iterateDelayMs(): number {
   // Reduce 25 ms for each level, bottom out on 110ms
   return Math.max(500 - 25 * this.Level, 100);
@@ -120,7 +120,7 @@ this by creating a "fake" position one block below the current one. If this new
 position is valid (i.e., it doesn't collide with other blocks), the Tetromino
 moves down.
 
-```javascript
+```typescript
 moveDown(): boolean {
   const currentSprite = this.Tetrominoes[0].Sprites[this.Rotation].Data;
   const bogusPosition: Vector = { ...this.Position };
@@ -142,7 +142,7 @@ What if the Tetromino can't move down anymore? That's when `lockdown()` steps
 in. It locks the Tetromino in its current position, updates the game board, and
 even adds to your score based on the number of rows cleared.
 
-```javascript
+```typescript
 lockdown(): boolean {
   // ... (check validity and adjust position)
   const clearedRows = this.grid.ApplySprite(
@@ -162,7 +162,7 @@ lockdown(): boolean {
 Your score isn't just based on what you do, but also on how fast you do it.
 Let's examine how the score is calculated:
 
-```javascript
+```typescript
   lockdown(): boolean {
     // ... code
 

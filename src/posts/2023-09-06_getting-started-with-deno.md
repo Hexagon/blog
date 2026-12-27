@@ -15,7 +15,7 @@ intro: "If you're into JavaScript or TypeScript, you've probably heard about
 Deno. It's an exciting new runtime that's often described as a more secure and simpler
 alternative to Node.js. In this blog post, we'll go over what makes Deno awesome
 and how to get started."
-updated: "2026-12-13T23:00:00Z"
+updated: "2026-12-27T12:00:00Z"
 enable_toc: true
 ---
 
@@ -360,5 +360,5 @@ Other good Deno resources to check out:
 
 So that's it! You now know how to get started with Deno. It's a simpler, more
 secure alternative to Node.js and has some cool features like a built-in
-key-value store and npm compatibility. With Deno 2.0 on the horizon, it's a
+key-value store and npm compatibility. With Deno 2 released, it's a
 great time to get on board.

@@ -2,11 +2,9 @@
 title: "Cross-Runtime JavaScript: Navigating Runtime Differences"
 title_short: "Handling Built-ins"
 part: 3
+updated: "2026-12-27T12:00:00Z"
 intro: "Discover strategies for handling runtime differences and ensuring smooth cross-platform execution of your JavaScript code."
 ---
-
-**You're visiting the staging area of hexagon.56k.guru, this is work in
-progress**
 
 Our cross-runtime JavaScript journey has provided a streamlined development
 setup built upon modern runtimes like Deno and Bun. While the landscape is
@@ -73,10 +71,6 @@ to:
 
 - [@cross/runtime](https://jsr.io/@cross/runtime) - Standardised
   runtime/os/architecture detection.
-
-- [@cross/fs](https://jsr.io/@cross/fs) - Cross-runtime filesystem operations,
-  based on `node:fs/promises` but exapanded with methods like `which()`,
-  `find()`, `diskusage()` and more.
 
 - [@cross/fs](https://jsr.io/@cross/fs) - Cross-runtime filesystem operations,
   based on `node:fs/promises` but exapanded with methods like `which()`,

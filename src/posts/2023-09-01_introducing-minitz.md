@@ -10,6 +10,7 @@ tags:
 - library
 - standalone
 priority: 0.9
+updated: "2026-12-27T12:00:00Z"
 intro: "Minitz is a minimal utility that allows you to convert to or from any timezone. It is compatible with Deno, Node, and browsers, and is less than 2KB when minified. The library is MIT-licensed, which means you can use it any way you want."
 ---
 
@@ -65,9 +66,8 @@ within the GitHub repository works its magic.
 
 ## Using minitz
 
-Minitz can be installed through [NPM](https://npmjs.com/package/minitz), or
-imported from [deno.land/x](https://deno.land/x/minitz). The source code is
-available at [github.com/hexagon/minitz](https://github.com/hexagon/minitz).
+Minitz can be installed through [NPM](https://npmjs.com/package/minitz). The
+source code is available at [github.com/hexagon/minitz](https://github.com/hexagon/minitz).
 
 Once you have installed or imported Minitz, you can use it to convert dates
 between different timezones in JavaScript using the examples above.

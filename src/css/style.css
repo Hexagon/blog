@@ -537,3 +537,24 @@ blockquote[class^="markdown-alert"] { border-left-width: 4px; border-left-style:
 blockquote[class^="markdown-alert"] p:last-child { margin-bottom: 0; }
 .markdown-alert-note, .markdown-alert-tip { border-left-color: var(--accent); }
 .markdown-alert-warning, .markdown-alert-caution, .markdown-alert-important { border-left-color: #d29922; }
+
+/* Copy button on code blocks: js/code.js adds it */
+pre { position: relative; }
+pre .copy {
+  position: absolute; top: 0.4rem; right: 0.4rem; width: auto; margin: 0; padding: 0.1rem 0.5rem;
+  font: 0.75rem/1.5 var(--mono); color: var(--muted-color); background: var(--card-background-color);
+  border: 1px solid var(--code-border); border-radius: 4px; cursor: pointer; opacity: 0; user-select: none;
+}
+pre:hover .copy, pre .copy:focus-visible { opacity: 1; }
+pre .copy:hover { color: var(--accent); }
+@media (hover: none) { pre .copy { opacity: 1; } }
+
+/* Tabs for code blocks: js/tabs.js adds .tab-bar and .ready to <div class="tabs" data-labels="…"> */
+.tab-bar { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.tab-bar button {
+  width: auto; margin: 0; padding: 0.3rem 0.8rem; font: 0.85rem/1.5 var(--mono); color: var(--muted-color);
+  background: transparent; border: 1px solid var(--code-border); border-bottom: 0; border-radius: 6px 6px 0 0;
+}
+.tab-bar button[aria-selected="true"] { color: var(--accent); background: var(--card-background-color); }
+.tabs.ready pre { margin-top: 0; border-top-left-radius: 0; }
+.tabs.ready pre[hidden] { display: none; }

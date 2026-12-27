@@ -13,6 +13,7 @@ tags:
 priority: 1.0
 metas:
   image: "https://hexagon.56k.guru/img/talking_to_my_servers_og.webp"
+updated: "2026-12-27T12:00:00Z"
 intro: "I have a couple of servers that I care about. Each was set up by me, at some point, in a hurry, and each has its own little surprises. These days I mostly just talk to them. Claude runs on each of them, and writes down what it learns, so it knows a bit more the next time."
 ---
 
@@ -176,7 +177,9 @@ Since the file is loaded automatically, there is nothing else to set up. Every
 session, interactive or scheduled, starts with what the last one wrote down.
 
 **What about `AGENTS.md`?** Other coding agents read `AGENTS.md` instead, and
-you may already have one. Claude Code doesn't load it by itself. If you want to
+you may already have one. Claude Code
+loads it by itself only when there is no `CLAUDE.md` or `CLAUDE.local.md` in the
+folder or above it. If you want to
 keep `AGENTS.md` as the real file, make `CLAUDE.md` a single line that imports
 it. That is how mine are set up: the notes live in `~/AGENTS.md`, and
 `~/.claude/CLAUDE.md` contains just this:

@@ -193,7 +193,7 @@ MainLoop();
 
 We also have `server/router.ts` which takes care of the available http routes.
 
-```javascript
+```typescript
 // server/router.ts
 
 import { Application } from "../application.meta.ts";

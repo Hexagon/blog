@@ -17,6 +17,7 @@ tags:
 priority: 1.0
 metas:
   image: "https://hexagon.56k.guru/img/croner_five_languages_og.webp"
+updated: "2026-12-27T12:00:00Z"
 intro: "Croner started as a [small cron library for JavaScript](/posts/scheduling-tasks-with-croner/). It then got a [Rust version](/posts/croner-for-rust/), and recently [Python and .NET versions](/posts/croner-python-dotnet/). Now there is a fifth one, for C++. Five libraries that should answer the same question in the same way: when does `0 0 L * FRI` run next? That turned out to be the easy part. The hard part was deciding what the right answer is."
 ---
 
@@ -26,11 +27,11 @@ Here they are, with the current versions:
 
 | Language | Repository | Package | Version |
 | :--- | :--- | :--- | :--- |
-| JavaScript / TypeScript | [Hexagon/croner](https://github.com/Hexagon/croner) | `croner` on npm and JSR | 11.0.1 |
-| Rust | [Hexagon/croner-rust](https://github.com/Hexagon/croner-rust) | `croner` on crates.io | 5.0.1 |
-| Python | [Hexagon/croner-py](https://github.com/Hexagon/croner-py) | `croner` on PyPI | 1.2.0 |
-| .NET | [Hexagon/croner-dotnet](https://github.com/Hexagon/croner-dotnet) | `Croner` on NuGet | 1.0.0 |
-| C++ | [Hexagon/croner-cpp](https://github.com/Hexagon/croner-cpp) | Header only, CMake or Conan | 0.2.0 |
+| JavaScript / TypeScript | [Hexagon/croner](https://github.com/Hexagon/croner) | `croner` on npm and JSR | 11.2.1 |
+| Rust | [Hexagon/croner-rust](https://github.com/Hexagon/croner-rust) | `croner` on crates.io | 5.1.2 |
+| Python | [Hexagon/croner-py](https://github.com/Hexagon/croner-py) | `croner` on PyPI | 1.4.3 |
+| .NET | [Hexagon/croner-dotnet](https://github.com/Hexagon/croner-dotnet) | `Croner` on NuGet | 1.2.3 |
+| C++ | [Hexagon/croner-cpp](https://github.com/Hexagon/croner-cpp) | Header only, CMake or Conan | 0.4.3 |
 
 The JavaScript version runs in Node.js, Deno, Bun and the browser, from the
 same code. I have written about how that works in the series on
@@ -44,6 +45,8 @@ both evaluate a pattern ("when is the next run?") and run a function on a
 schedule.
 
 The same schedule, the second Friday of each month at noon, in each language:
+
+<div class="tabs" data-labels="JavaScript,Rust,Python,.NET,C++">
 
 ```javascript
 // JavaScript
@@ -76,6 +79,8 @@ var cron = Cron.Parse("0 0 12 * * FRI#2");
 const croner::Cron cron("0 0 12 * * FRI#2");
 cron.next_runs(3);
 ```
+
+</div>
 
 The C++ version is the newest. It is header-only C++17, reads the system
 zoneinfo database on Linux, macOS and the BSDs (or uses C++20
@@ -135,7 +140,7 @@ The versions are:
 | :--- | :---: | :--- |
 | 1.0 | Final | The baseline: five fields, Vixie cron semantics, with the ambiguous cases spelled out. |
 | 1.1 | Final | Nicknames: `@yearly`, `@monthly`, `@weekly`, `@daily`, `@hourly`, `@reboot`. |
-| 1.2 | Draft | An optional seconds field first, and an optional year field last. |
+| 1.2 | Final | An optional seconds field first, and an optional year field last. |
 | 1.3 | Draft | `L` (last), `#` (nth weekday) and `W` (nearest weekday). |
 | 1.4 | Draft | `+` for AND between day of month and day of week, `?` marked as non-portable, guidance on DST. |
 
@@ -165,7 +170,7 @@ come from Quartz and want `1` to be Sunday, but that is not the default.
 
 A specification in prose is good for people. Machines need examples. So OCPS
 also has [conformance test vectors](https://github.com/open-source-cron/ocps/blob/main/data/conformance-tests.json):
-a JSON file with, right now, 44 tests grouped by version. Each test is a pattern
+a JSON file with, right now, 66 tests grouped by version. Each test is a pattern
 and a list of times that must match, must not match, or a pattern that must be
 accepted or rejected:
 
@@ -255,7 +260,7 @@ vague.
 
 ### Help wanted
 
-OCPS 1.2 to 1.4 are still drafts. If you maintain a cron library, or have
+OCPS 1.3 and 1.4 are still drafts. If you maintain a cron library, or have
 opinions about cron (who doesn't), I would be happy for feedback:
 
 - Read the [specification](https://github.com/open-source-cron/ocps), and open

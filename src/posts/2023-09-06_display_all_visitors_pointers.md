@@ -12,7 +12,7 @@ tags:
 - nginx
 priority: 1.0
 intro: "In this step-by-step guide, you'll learn how to create a simple but cool webpage that shows mouse pointers of all its visitors. From setting up a Deno server to optional perks like keeping your app alive with Pup and serving it securely through Nginx."
-updated: "2026-12-13T23:00:00Z"
+updated: "2026-12-27T12:00:00Z"
 ---
 
 > [!WARNING]
@@ -166,7 +166,7 @@ display.
 This html assumes there is a `arrow.cur` at `/static/img/`, you will have to
 provide this yourself (or grab it from the GitHub repo linked below).
 
-```xml
+```html
 <!DOCTYPE html>
 <html>
 <head>
@@ -369,13 +369,13 @@ layers of security and features.
 First, if you doesn't already have it installed, install Nginx. If you're using
 Ubuntu, you can do so with:
 
-`sudo apt update sudo apt install nginx`
+`sudo apt update && sudo apt install nginx`
 
 Next, edit your Nginx config file, usually
 `/etc/nginx/sites-available/default``. Add the following location block in your
 server block:
 
-```
+```nginx
 location /pointer/ {
   proxy_pass http://127.0.0.1:19192/;
   proxy_http_version 1.1;

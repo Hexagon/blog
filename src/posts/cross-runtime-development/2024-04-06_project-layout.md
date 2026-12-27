@@ -2,11 +2,9 @@
 title: "Cross-Runtime JavaScript: Streamlining Your Project Setup"
 title_short: "Project Layout"
 part: 2
+updated: "2026-12-27T12:00:00Z"
 intro: "Embrace the 'less-is-more' philosophy for cross-runtime JavaScript development.  Discover how Deno's and Bun's built-in features reduces complexity and enhances your workflow."
 ---
-
-**You're visiting the staging area of hexagon.56k.guru, this is work in
-progress**
 
 In the previous article, we laid the foundation for cross-runtime JavaScript.
 Now, let's dive into setting up a streamlined project structure that leverages
@@ -45,7 +43,7 @@ Let's rename our `main.js` to `main.ts`, to introduce the build in TypeScript
 support, and modify it to be a simple cross-runtime webserver:
 
 ```typescript
-import { express } from "express";
+import express from "express";
 
 const app = express();
 const port = 3000;
