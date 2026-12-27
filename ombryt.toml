@@ -10,6 +10,9 @@ src = "src"
 out = "_site"
 strict_links = true
 
+[markdown]
+image_sizes = true
+
 [highlight]
 theme = "OneHalfDark"
 light_theme = "OneHalfLight"
